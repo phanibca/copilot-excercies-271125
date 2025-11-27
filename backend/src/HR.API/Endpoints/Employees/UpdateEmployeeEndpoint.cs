@@ -55,7 +55,8 @@ namespace HR.API.Endpoints.Employees
                     Message = "An employee with this email address already exists"
                 }, 409, ct);
                 return;
-            }            // Update employee properties
+            }
+            // Update employee properties. This is actual update values are assigned
             employee.FirstName = req.FirstName;
             employee.LastName = req.LastName;
             employee.Email = req.Email;
@@ -66,8 +67,8 @@ namespace HR.API.Endpoints.Employees
             employee.Status = req.Status;
             employee.DepartmentId = req.DepartmentId;
             employee.PositionId = req.PositionId;
-            employee.EmergencyContact = req.EmergencyContact;
             employee.BankDetails = req.BankDetails;
+            employee.EmergencyContact = req.EmergencyContact;
             employee.Modified = DateTime.UtcNow;
 
             await _dbContext.SaveChangesAsync(ct);
